@@ -1,0 +1,24 @@
+46-224-17-241.nip.io {
+    # Compressione risposte
+    encode gzip
+
+    # Header di sicurezza
+    header {
+        # Impedisce al browser di interpretare file con MIME type diverso da quello dichiarato
+        X-Content-Type-Options "nosniff"
+
+        # Impedisce l'embedding della dashboard in iframe di altri siti (anti-clickjacking)
+        X-Frame-Options "DENY"
+
+        # Controlla quante info sull'URL di provenienza vengono inviate
+        Referrer-Policy "strict-origin-when-cross-origin"
+
+        # Disabilita accesso a sensori del browser non necessari
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+        # Rimuove l'header che rivela il software del server
+        -Server
+    }
+
+    reverse_proxy backend:8000
+}
